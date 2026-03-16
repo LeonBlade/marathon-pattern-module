@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ESCAPE WILL MAKE ME GOD</title>
+
+<!--
+this is just a fan page (obviously)
+- LeonBlade
+-->
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: monospace; }
+body{
+  background: #0a0a0a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 20px;
+}
+
+.wrapper{
+  display: inline-block;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  grid-template-rows: repeat(7, 40px);
+  gap: 4px;
+}
+
+input[type=checkbox] {
+  appearance: none;
+  background: #333;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+
+input[type=checkbox]:checked {
+  background: #c0fe04;
+}
+
+button{
+  appearance: none;
+  background: #222;
+  color: white;
+  border: none;
+  outline: none;
+  padding: 10px 20px;
+}
+
+.btnContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+pre {
+  background: #222;
+  padding: 10px;
+  text-transform: uppercase;
+}
+
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+main {
+  display: flex;
+  flex-direction: row;
+  gap: 128px;
+}
+
+.sets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>PATTERN MODULE</h3>
+
+  <main>
+
+  <div class="leftSection">
+    <div id="wrapper" class="wrapper">
+      <div>THIS WAY UP</div>
+      <div id="grid" class="grid"></div>
+    </div>
+  
+    <div class="btnContainer">
+      <button onclick="rotateCW()">CW</button>
+      <button onclick="rotateCCW()">CCW</button>
+    </div>
+  </div>
+
+  <div class="sets">
+    <pre>
+[1]
+
+[lr-tb] if exactly 2 neighbors enabled -> toggle
+[tb-lr] if cell above is enabled -> toggle
+[rl-bt] if row has more than 3 enabled -> disable
+[lr-tb] if no neighbors enabled -> enable
+[tb-lr] if left and right both enabled -> toggle
+[rl-bt] if column has even count -> toggle
+[lr-tb] if 3 in a row horizontally -> toggle
+[bt-rl] if on even column and enabled -> toggle
+[lr-tb] if more enabled in row than column -> disable
+[rl-bt] if exactly 1 neighbor enabled -> enable
+</pre>
+
+<pre>
+[13]
+
+[lr-tb] if exactly 1 neighbors enabled -> toggle
+[rl-bt] if exactly 2 neighbors enabled -> toggle
+[tb-lr] if cell above is enabled -> toggle
+[bt-rl] if left and right both enabled -> toggle
+[lr-tb] if column has even count -> toggle
+[rl-bt] if on even column and enabled -> toggle
+[tb-lr] if 3 in a row horizontally -> toggle
+[bt-rl] if exactly 3 neighbors enabled -> toggle
+</pre>
+
+<pre>
+[15]
+
+[lr-tb] if more than 1 neighbors enabled -> disable
+[tb-lr] if cell above is enabled -> disable
+[rl-bt] if row has more than 2 enabled -> disable
+[lr-tb] if 3 in a row horizontally -> disable
+[bt-rl] if on even column and enabled -> disable
+[rl-bt] if more enabled in row than column -> disable
+[lr-tb] if no neighbors enabled -> enable
+</pre>
+  </div>
+
+  </main>
+
+<script>
+const rows = 4;
+const cols = 7;
+const grid = document.getElementById("grid");
+const wrapper = document.getElementById("wrapper");
+
+let rotation = 0;
+
+// create checkboxes
+for (let r = 0; r < rows * cols; r++) {
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  grid.appendChild(cb);
+}
+
+function updateRotation() {
+  wrapper.style.transform = `rotate(${rotation}deg)`;
+}
+
+function rotateCW() {
+  rotation += 90;
+  updateRotation();
+}
+
+function rotateCCW() {
+  rotation -= 90;
+  updateRotation();
+}
+</script>
+
+</body>
+</html>
